@@ -5,10 +5,8 @@
 >  Documentation Coming soon!
 
 ## TicketDesk 2.1
-* General
-  * [[What's New|TicketDesk-2.1-What's-new]]
+* Documentation
   * [[TicketDesk Features|TicketDesk-2.1-Features]]
-* Installation & Configuration
   * [[New Installations - Quick Setup|TicketDesk-2.1-Quick-Setup]]
   * [[Configuration & Settings|TicketDesk-2.1-Configuration]]
 
