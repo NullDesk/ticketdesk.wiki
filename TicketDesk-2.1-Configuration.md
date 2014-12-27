@@ -22,11 +22,11 @@ The default configuration for TicketDesk 2.0 uses a single SQL database. This di
 		
 Even though TicketDesk 2.0 only uses a single database by default, it still contains three connections strings:
 		
-* TicketDeskSecurityConnectionString: This is a standard connection string that points to the ASP.NET security database you wish to use. The default configuration for TicketDesk 2.0 stores the security data directly in the TicketDesk database. 	
+* **TicketDeskSecurityConnectionString**: This is a standard connection string that points to the ASP.NET security database you wish to use. The default configuration for TicketDesk 2.0 stores the security data directly in the TicketDesk database. 	
 	
-* TicketDeskEntities: This is an EntityFramework 4.0 connection string that points to the main ticketdesk database. You will notice that EF connection strings are a little more complex than straight SQL provider connection strings. 
+* **TicketDeskEntities**: This is an EntityFramework 4.0 connection string that points to the main ticketdesk database. You will notice that EF connection strings are a little more complex than straight SQL provider connection strings. 
 		
-* ElmahLog: This is the connection string used by the ELMAH exception logging system. You may prefer to use a different database to combine ELMAH data from multiple applications, but the default configuration stores the ELMAH data in the ticketdesk database. 
+* **ElmahLog**: This is the connection string used by the ELMAH exception logging system. You may prefer to use a different database to combine ELMAH data from multiple applications, but the default configuration stores the ELMAH data in the ticketdesk database. 
 
 ### Alternate Database Server Editions:
 	
