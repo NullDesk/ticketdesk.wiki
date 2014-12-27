@@ -43,7 +43,7 @@ No matter if using SQL or AD versions of the web.config, there are some settings
 * \<connectionStrings\> By default TicketDesk uses two SQL Express databases in the app_data folder (as file-attached databases).  One database contains the tickets and related information. The other is for the SQL Security providers (membership, roles, profiles). Even when using AD security, there will still be a SQL security database required for the profile fields. If you setup your installation to use different databases you can edit the connection strings as appropriate. 
 * \<system.net\>\<mailSettings\> If using Email notifications you must configure this section with valid settings for your mail server or the server that will relay email on behalf of the application. 	
 * \<machineKey\> If you wish to store passwords in an encrypted format you should specify a valid machine key. This section is commented out in the default configuration since the membership provider is setup to use clear text passwords.
-* \<elmah\>: This section controls the behavior of the ELMAH error logging module. For more information on ELMAH visit the [url:ELMAH Project Page|http://code.google.com/p/elmah/]. The web.config includes commented out settings that enable ELMAH to send error notifications via email.
+* \<elmah\>: This section controls the behavior of the ELMAH error logging module. For more information on ELMAH visit the [ELMAH Project Page](http://code.google.com/p/elmah/). The web.config includes commented out settings that enable ELMAH to send error notifications via email.
 
 ## Configuration Settings with SQL Server Security:
 
@@ -110,7 +110,7 @@ There is a NewInstallSQL.txt file in the app_data folder that contains the table
 
 To create the security database you can use the aspnet_regsql tool (usually at: C:\Windows\Microsoft.NET\Framework\v2.0.50727). 
 
-If you are using SQL security and want to create the default users from the demo then also run the scripts from StockUsers.txt. Otherwise you can create initial user(s) and roles from the [url:Web Site Administration Tool|http://msdn.microsoft.com/en-us/library/yy40ytx0.aspx] included with Visual Studio or a third party equivalent. You'll need to do this to setup the three core roles that ticketdesk uses and at least one admin user. Once you have the roles and an admin user, TicketDesk can handle user creation and role assignments itself.
+If you are using SQL security and want to create the default users from the demo then also run the scripts from StockUsers.txt. Otherwise you can create initial user(s) and roles from the [Web Site Administration Tool](http://msdn.microsoft.com/en-us/library/yy40ytx0.aspx) included with Visual Studio or a third party equivalent. You'll need to do this to setup the three core roles that ticketdesk uses and at least one admin user. Once you have the roles and an admin user, TicketDesk can handle user creation and role assignments itself.
 
 You can combine the security and TicketDesk databases into one single database. Simply run the NewInstallSQL.txt and then point aspnet_regsql at the same database. Ensure that the the TicketDesk connection strings in web.config points to the correct database, remove the TicketDeskSecurity connection string, and finally edit the settings for the membership, profile, and role provider entries telling them to use to "TicketDesk" connection string instead of the TicketDeskSecurity connection string.
 
