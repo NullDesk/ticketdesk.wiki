@@ -1,11 +1,11 @@
-# TicketDesk 2.5
+# General
+* [[Overview FAQ|TicketDesk-FAQ]]
 
+# TicketDesk 2.5
 >  Documentation Coming soon!
 
 # TicketDesk 2.1
-
 * General
-  * [[Overview FAQ|TicketDesk-2.1-FAQ]]
   * [[What's New|TicketDesk-2.1-What's-new]]
   * [[TicketDesk Features|TicketDesk-2.1-Features]]
 * Installation & Configuration
