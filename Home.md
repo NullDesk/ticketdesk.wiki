@@ -11,7 +11,6 @@
 * Installation & Configuration
   * [[New Installations - Quick Setup|TicketDesk-2.1-Quick-Setup]]
   * [[Configuration & Settings|TicketDesk-2.1-Configuration]]
-  * [[Upgrading from TicketDesk 1.2.x|TicketDesk-2.1-Upgrade-Guide]]
 
 ## TicketDesk 1.0
 * [[Documentation|TicketDesk-1]]
