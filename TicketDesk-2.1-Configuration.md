@@ -70,37 +70,37 @@ Unlike previous versions of TicketDesk, TicketDesk 2.0 stores most application s
 
     These values are less critical than other values cached from AD (such as the list of group members), and so these properties can be refreshed less frequently. This value should be the same or higher than the "Refresh Security Cache Minutes" setting.  
 		
-* **AllowSubmitterRoleToEditPriority  **
+* **AllowSubmitterRoleToEditPriority**
 
     If true submitters can set the priority field either during ticket creation, or in the ticket editor. Setting this to false reserves the priority field for help desk staff use only, though priorities will still be visible to submitters once set by the staff.   
 
     In all cases, the priority is an optional field.			
 
-* **AllowSubmitterRoleToEditTags	**
+* **AllowSubmitterRoleToEditTags**
 
     If true submitters can set tags during ticket creation and in the ticket editor. Setting this to false reserves the tags for help desk staff use only, though tags will still be visible to submitters once set by the staff.
 
     Tagging is encouraged as it assists in later ticket searches.			
 
-* **BlindCopyToEmailAddress  **
+* **BlindCopyToEmailAddress**
 
     An email address that should be blind copied (BCC) on all email notifications.
 
     Usually this is left blank, but can be useful as a diagnostic tool to test the notifications system.			
 
-* **CategoryList	**
+* **CategoryList**
 
     This is the list of possible selections for the Category dropdown list.
 
     Is is advised that your use generic categories. The recommended rule-of-thumb is that there should be one option that fits any possible ticket a user might create, and there should NOT be a value such as "other", "N/A", or "unknown". Keeping the values general in nature increases the odds that users will pick a meaningful value.			
 		
-* **CleanupPendingAttachmentsAfterHours  **
+* **CleanupPendingAttachmentsAfterHours**
 
     This setting controls how long the system will leave pending attachments in the database before purging them.
 
     When users first upload an attachment to a ticket, the attachment is in an uncommitted state. This gives the user time to finish writing comments, adding more files, filling in other fields, etc. If for some reason the user does not finish submitting/updating the ticket, these attachments remain on the server for a while (in case they come back).			
 
-* **CreateSqlMembershipRegistrationsAsSubmitters  **
+* **CreateSqlMembershipRegistrationsAsSubmitters**
 
     If true new users that register will automatically be added to the submitters role.
 
@@ -114,19 +114,19 @@ Unlike previous versions of TicketDesk, TicketDesk 2.0 stores most application s
 
     You should not set this to a value lower than the "Email Notification Initial Delay Minutes" setting.			
 
-* **EmailMaxConsolidationWaitMinutes	**
+* **EmailMaxConsolidationWaitMinutes**
 
-    This setting controls the max amount of time that the system will continue waiting on additional changes to a ticket before going ahead and sending a notifiaciton email.
+    This setting controls the max amount of time that the system will continue waiting on additional changes to a ticket before going ahead and sending a notification email.
 
     If changes continue to occur to a ticket within the wait-period, the system will continue to wait before sending the email until either the changes slow down or the limit set by this setting is reached. 
 
     The value here can contain a decimal. This value should be larger or the same as the "Email Notification Initial Delay Minutes" setting.			
 
-* **EmailMaxDeliveryAttempts	**
+* **EmailMaxDeliveryAttempts**
 
     How many times the system will attempt to deliver an email notifications before giving up.			
 
-* **EmailNotificationInitialDelayMinutes	**
+* **EmailNotificationInitialDelayMinutes**
 
     This controls the minimum amount of time after a notification for a ticket change has been queued before the system will send the notification.
 
@@ -134,11 +134,11 @@ Unlike previous versions of TicketDesk, TicketDesk 2.0 stores most application s
 
     The value here can contain a decimal. The value should never be lower than the "Email Delivery Timer Interval Minutes" setting (they can be the same), and should also not be shorter than the "Email Max Consolidation Wait Minutes" setting (again, they can be the same).			
 
-* **EmailResendDelayMinutes	**
+* **EmailResendDelayMinutes**
 
     This setting detemines how long TicketDesk will wait if there is an error when trying to send an email notification. Each time the notification failes, the wiat time will be the number of attempts times the value of this setting: Example, if the setting is 5 and message fails the third attempt, it will wait 15 minutes before trying again.			
 
-* **EmailServiceName			**
+* **EmailServiceName**
 
     Change this setting only if you have created a custom MEF module to handle email delivery! This should be the name of the MEF Export Contract Name of your custom email module. If you don't know what that means, then DO NOT TOUCH THIS SETTING!			
 
@@ -148,7 +148,7 @@ Unlike previous versions of TicketDesk, TicketDesk 2.0 stores most application s
     
     If set to false, the system will still queue up notificaitons, but it will never send them out to the users.			
 		
-* **EnableOutlookFriendlyHtmlEmail	**
+* **EnableOutlookFriendlyHtmlEmail**
 
     Determines if TicketDesk will use the email template that is "friendly" to outlook email clients when generating the HTML body of an email.
 
@@ -156,21 +156,21 @@ Unlike previous versions of TicketDesk, TicketDesk 2.0 stores most application s
 
     If the majority of your users use Outlook, you should enable this setting so they their emails render well in outlook.			
 		
-* **FromEmailAddress	**
+* **FromEmailAddress**
 
-    The email address to use in the "TO" field of email notifiacitons.
+    The email address to use in the "TO" field of email notifications.
 
     Usually this is not a real person's email address, just a made up address at your organization.			
 
 * **FromEmailDisplayName**	
 
-    The "friendly name" to use in the "TO" field of email notifiacitons.			
+    The "friendly name" to use in the "TO" field of email notifications.			
 		
 * **IsDemo**	
 
     This setting indicates that TicketDesk is running in "demo mode".
 
-    Currently the only thing this affects are attachements. In Demo mode, the attachments system will not store the file contents that are uploaded (to keep people from using your demo site as an ad-hoc warze server).			
+    Currently the only thing this affects are attachments. In Demo mode, the attachments system will not store the file contents that are uploaded (to keep people from using your demo site as an ad-hoc warze server).			
 
 * **KillAllProfilesOnStartup**
 
@@ -184,21 +184,21 @@ Unlike previous versions of TicketDesk, TicketDesk 2.0 stores most application s
 
     You can use the text "ram" (case sensitive) to tell Lucene.net to use a purely in-memory index, but this is not recommended for your production sites. The asp.net user account will need read/write access to this folder location.			
 		
-* **PriorityList	**
+* **PriorityList**
 
     This is the list of possible selections for the Priority dropdown list.			
 
-* **RefreshSecurityCacheMinutes	**
+* **RefreshSecurityCacheMinutes**
 
     Used only in AD environments (for right now); sets the amount of time the system will wait before a background process attempts to rebuild the SQL cached values retrieved from AD.
 
     The system will always rebuild the cache when it first starts up.			
 
-* **SiteRootUrlForEmail	**
+* **SiteRootUrlForEmail**
 
     The root URL of the web site; will be used in email notifications to create the fully qualified link URLs. Without a valid setting, users clicking links in their notification email will not be directed to the TicketDesk site.			
 
-* **TicketTypesList	**
+* **TicketTypesList**
 
     This is the list of possible selections for the Ticket Type dropdown list. The type of ticket is usually the "kind" of issue the user is submitting.
 
