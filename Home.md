@@ -5,7 +5,7 @@
 # TicketDesk 2.1 Documentation
 
 * General
-  * Overview FAQ
+  * [[Overview FAQ|TicketDesk-2.1-FAQ]]
   * What's New
   * TicketDesk Features
 * Installation & Configuration
