@@ -1,6 +1,4 @@
-## TicketDesk 2.1 Features
-
-### User Features
+## User Features
 
 * Simple and intuitive TicketCenter includes paging, single/multiple column sorting, and filtering help you arrange lists to your preferences. Each list remembers your previous sort and filter settings between sessions.
 
@@ -22,7 +20,7 @@
 
 * Simple online configuration tools.
 
-### Technical Features
+## Technical Features
 
 * Technology Stack: Visual Studio 2012, C#, .NET 4.5, ASP.NET MVC Framework 4, SQL Server 2005/2008/2012 (including express and localdb editions), Microsoft Managed Extensibility Framework (MEF), MVCContrib, Lucene.NET, Entity Framework 4.0, LINQ to Entities, Data Annotations, T4MVC, and JQuery. 
 
