@@ -5,7 +5,7 @@ The current development plan covers releases from TicketDesk 2.5 through TicketD
 #TicketDesk 2.5 
 
 ### General
-2.5 is a complete re-design and re-write of back-end application. The UI will be re-implemented to take advantage of the latest Asp.net MVC features, but the overall design and behavior will remain largely the same as previous TicketDesk versions. 
+2.5 is a complete re-design and re-write of the back-end application. The UI will be re-implemented to take advantage of the latest Asp.net MVC features, but the overall design and behavior will remain largely the same as previous TicketDesk versions. 
 This version will support deployment to both IIS and Microsoft Azure.
 ### Limitations  
 * In IIS deployments TicketDesk will support only single-instance web site configurations, while in Azure it will fully support multiple instance configurations. 
