@@ -1,6 +1,6 @@
 # Development Plan Overview
 
-The current development plan covers releases from TicketDesk 2.5 through TicketDesk 3.0. TicketDesk 2.5 is the first intermediate step towards a fully modernized version of TicketDesk. By version 3.0, TicketDesk will be fully modernized to leverage the next-generation javascript UI frameworks on the front-end, powered by Microsoft's cloud capable and cross-platform asp.net server frameworks. 
+The current development plan covers releases from TicketDesk 2.5 through TicketDesk 3.0. TicketDesk 2.5 is the first intermediate step towards a fully modernized version of TicketDesk. By version 3.0, TicketDesk will be fully modernized to leverage the next-generation javascript UI frameworks on the front-end, backed by Microsoft's cloud capable and cross-platform asp.net server frameworks. 
 
 #TicketDesk 2.5 
 
