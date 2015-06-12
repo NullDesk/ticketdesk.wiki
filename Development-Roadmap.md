@@ -77,7 +77,7 @@ The 2.8 release will aim to bring in complete support for external user scenario
 * Low-trust user accounts
 * Ticket submission by email
 
-TicketDesk 3
+#TicketDesk 3
 
 ### Summary
 
