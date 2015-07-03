@@ -8,8 +8,9 @@ TicketDesk's mission is to enable nearly effortless issue submission and trackin
 
 ## What is the TicketDesk Project?
 
-TicketDesk is an open source project cross-hosted on [GitHub](https://github.com/StephenRedd/TicketDesk/) and [CodePlex](https://ticketdesk.codeplex.com/). There have been two major versions of the project so far:
+TicketDesk is an open source project cross-hosted on [GitHub](https://github.com/StephenRedd/TicketDesk/) and [CodePlex](https://ticketdesk.codeplex.com/). There have been three significant versions of the project so far:
 
+* TicketDesk 2.5 is a re-write of the TicketDesk 2 application targeting newer .Net 4.5 web platform technologies; ASP.NET MVC 5, Entity Framework 6, ASP.NET Identity 2, and OWIN/Katana. This release keeps most of the UI behavior from previous versions, but re-implemented for compatibility with modern browsers and small screen devices. 
 * TicketDesk 2 is a C# web application written for the Microsoft ASP.NET MVC 2 platform. Other technologies involved include JQuery, .NET Framework 4.0. Entity Framework 4.0, LINQ to Entities, Managed Extensibility Framework, and SQL Server 2008/2005 (express or full).
   * TicketDesk 2.1 upgraded the application to target .Net 4.5 and the MVC 4 platform, and verified compatibility with SQL 2012 (express, localdb, and full editions).
 * TicketDesk 1.x was the original ASP.NET 2.x webforms application written in C# on the .NET 3.x framework. The application was written as a single .NET project using the AJAX Control Toolkit, LINQ to SQL, and SQL Server 2005 (express or full).
