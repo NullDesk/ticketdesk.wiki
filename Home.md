@@ -9,8 +9,8 @@
   - [[Upgrading from TicketDesk 2.1.4 (coming soon)|Upgrading-from-TicketDesk-2.1.4]]
   - Windows Server & IIS
     - [[IIS Configuration (coming soon)|IIS-Configuration]]
-      - [[SQL Server Setup and Configuration (coming soon)|SQL-Server-Setup-and-Configuration]]
-      - [[Configuring for IIS and SQL server (coming soon)|Configuring-for-IIS-and-SQL-server]]
+    - [[Connection Strings, SQL Setup and Configuration (coming soon)|SQL-Server-Setup-and-Configuration]]
+    - [[Configuring TicketDesk for IIS (coming soon)|Configuring-for-IIS-and-SQL-server]]
   - Microsoft Azure
     - [[Quick Azure Deployment (coming soon)|Quick-Azure-Deployment]]
     - [[Provisioning Azure Resources (coming soon)|Provisioning-Azure-Resources]]
@@ -20,7 +20,7 @@
         - [[Azure Search (coming soon)|Azure-Search]]
         - [[Azure Storage (coming soon)|Azure-Storage]]
     - [[Deploying to Azure (coming soon)|Deploying-to-Azure]]
-    - [[Configuring for Azure (coming soon)|Configuring-for-Azure]]
+    - [[Configuring TicketDesk for Azure (coming soon)|Configuring-for-Azure]]
   - TicketDesk Administration
     - [[Application Settings (coming soon)|Application-Settings]]
       - [[Push Notificaitons (coming soon)|Push-Notificaitons]]
