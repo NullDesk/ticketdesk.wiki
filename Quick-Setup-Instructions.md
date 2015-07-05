@@ -3,7 +3,7 @@
 These are basic instructions for installing a [pre-compiled distribution](https://github.com/NullDesk/TicketDesk/releases) of
 TicketDesk 2.5 to a single Windows Server with IIS 8 or higher. 
 
-This guide if for administrators who are already familiar with Windows Server, IIS, and deploying ASP.NET applications.
+This guide is for administrators who are already familiar with Windows Server, IIS, and deploying ASP.NET applications.
 
 ## Important Notes:
 
