@@ -5,36 +5,34 @@
 ## TicketDesk 2.5
 
 - Installation and Configuration
-  - [[Quick Setup Instructions|Quick-Setup-Instructions]]
-  - Upgrading from TicketDesk 2.1.4
+  - [[Quick Setup Instructions (coming soon)|Quick-Setup-Instructions]]
+  - [[Upgrading from TicketDesk 2.1.4 (coming soon)|Upgrading-from-TicketDesk-2.1.4]]
   - Windows Server & IIS
-    - IIS Configuration
-	- SQL Server Setup and Configuration
-	- TicketDesk Configuration for IIS and SQL server
+    - [[IIS Configuration (coming soon)|IIS-Configuration]]
+      - [[SQL Server Setup and Configuration (coming soon)|SQL-Server-Setup-and-Configuration]]
+      - [[Configuring for IIS and SQL server (coming soon)|Configuring-for-IIS-and-SQL-server]]
   - Microsoft Azure
-    - Quick Azure Deployment (Deploy to Azure Button)
-    - Provisioning Azure Resources
-	  - WebApp
-	  - WebJob
-	  - Azure SQL
-	  - Azure Search
-	  - Azure Storage
-	- Deploying to Azure
-	- TicketDesk Configuration in Azure 
+    - [[Quick Azure Deployment (coming soon)|Quick-Azure-Deployment]]
+    - [[Provisioning Azure Resources (coming soon)|Provisioning-Azure-Resources]
+        - [[WebApp (coming soon)|WebApp]]
+        - [[WebJob (coming soon)|WebJob]]
+        - [[Azure SQL (coming soon)|Azure-SQL]]
+        - [[Azure Search (coming soon)|Azure-Search]]
+        - [[Azure Storage (coming soon)|Azure-Storage]]
+    - [[Deploying to Azure (coming soon)|Deploying-to-Azure]]
+    - [[Configuring for Azure (coming soon)|Configuring-for-Azure]]
   - TicketDesk Administration
-    - Application Settings
-	- Push Notificaitons
-	- Optional Configuration Features
-	- Upgrading and Continuous Integration  
-- User's Guide
-- Developer's Guide 
-  - Working with TicketDesk locally
-  - System Architecture and Design
-  - Deployment, Publishing and Packaging
-  - Continuous Integration
-  - Developing and Extending TicketDesk
-  - Contributing to the TicketDesk project 
-
+    - [[Application Settings (coming soon)|Application-Settings]]
+      - [[Push Notificaitons (coming soon)|Push-Notificaitons]]
+      - [[Optional Configuration Features (coming soon)|Optional-Configuration-Features]]
+      - [[Upgrading and Continuous Integration (coming soon) |Upgrading-and-Continuous-Integration]] 
+- [[User's Guide (coming soon)|Users-Guide]]
+- [[Developer's Guide (coming soon)|Developers-Guide]]
+  - [[Solution and Projects (coming soon)|Solution-and-Projects]]
+  - [[Architecture and Design (coming soon)|Architecture-and-Design]]
+  - [[Deployment, Publishing and Packaging (coming soon)|Deployment-Publishing-Packaging]]
+  - [[Developing and Extending TicketDesk (coming soon)|Developing-and-Extending-TicketDesk]]
+  - [[Contributing to TicketDesk (coming soon)|Contributing-to-TicketDesk]]
 
 ## TicketDesk 2.1
 * [[TicketDesk Features|TicketDesk-2.1-Features]]
