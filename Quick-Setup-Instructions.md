@@ -41,7 +41,7 @@ enable only SSL bindings.
 There is no 'quick' setup for azure yet. 
 
 Before TicketDesk 2.5 reaches final release, we plan to include pre-built Azure Resource Manager templates for rapid and 
-repeatable deployment, as well as a 'Deploy to Azure' on GitHub.
+repeatable deployment, as well as a 'Deploy to Azure' button to deploy straight from GitHub.
 
 If you are an experienced Azure admin, here are the resources you will need to provision to host TicketDesk.
 
