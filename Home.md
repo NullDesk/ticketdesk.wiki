@@ -5,7 +5,7 @@
 ## TicketDesk 2.5
 
 - Installation and Configuration
-  - Quick Setup Instructions
+  - [[Quick Setup Instructions|Quick-Setup-Instructions]]
   - Upgrading from TicketDesk 2.1.4
   - Windows Server & IIS
     - IIS Configuration
