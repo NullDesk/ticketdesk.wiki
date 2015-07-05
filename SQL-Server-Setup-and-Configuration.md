@@ -1,7 +1,7 @@
 ## Overview
 
 TicketDesk is designed for wide compatibility with most editions of SQL Server, version 2008 or 
-newer. This includes Express, Express LocalDB, Stadnard, Web, Enterprise, and DataCenter editions.
+newer. This includes Express, Express LocalDB, Standard, Web, Enterprise, and DataCenter editions.
 
 TicketDesk is not compatible with SQL Server Compact Edition (SQL CE).
 
@@ -21,7 +21,7 @@ The connection string is also the only setting that requires manual editing to t
 configuration file, and if not set correctly, nothing else in TicketDesk will work.
 
 While this isn't a comprehensive guide to connection strings, we will cover the most 
-common scenarios for ticketdesk here.
+common scenarios for TicketDesk here.
 
 An excellent resource for information about connection strings and the various parameters can be found [at connectionstrings.com](http://www.connectionstrings.com/sql-server/)  
 
@@ -63,10 +63,10 @@ User instance databases are great during development. You start your site, the d
 automatically attached, and when you shut down it goes away --No mucking about with SQL 
 management tools or anything. But these databases will run in a user-mode process instead of 
 running as a windows service. Since Windows server is heavily optimized to favor services, 
-these databses don't perform as well on prodcution servers. There are also limits on how much 
+these databases don't perform as well on production servers. There are also limits on how much 
 data they can hold, and some SQL features aren't supported for user instance DBs. 
 
-Fortunatly, you can copy the database files and attach them to any other edition of SQL 
+Fortunately, you can copy the database files and attach them to any other edition of SQL 
 server if you find that the performance isn't acceptable or need additional features only 
 available to the more capable SQL editions.   
 
@@ -78,7 +78,7 @@ User Instance databases are supported only by a few very specific SQL Server edi
 
 SQL Server 2012 Express and SQL Server 2014 Express **DO NOT** support user instance databases. 
 
-This is a common point of confusion. SQL Express 2005 and 2008 suported both server managed 
+This is a common point of confusion. SQL Express 2005 and 2008 supported both server managed 
 databases, as well as user instance databases. 
 
 Because Microsoft hates you, they decided in 2012 to split regular server managed databases from user instance databases into two different 
