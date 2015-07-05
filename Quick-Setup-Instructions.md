@@ -5,14 +5,10 @@ TicketDesk 2.5 to a single Windows Server with IIS 8 or higher.
 
 This guide if for administrators who are already familiar with Windows Server, IIS, and deploying ASP.NET applicaitons.
 
-## A few important notes:
+## Important Notes:
 
-- TicketDesk 2.5 was **not** designed for deployment to IIS based web farms or similar multi-instance deployments. If you want to 
-ensure up-time by having a fail-over, it is recommended that you instead rely on an active-passive cluster type arrangement, or 
-deploy to Azure. Azure deployments fully support scaling to multiple instances.
-- For best results, do not install to the root of your server's default IIS website. This site's configuration is 
-non-standard, and how it is setup varies from one version of IIS to another. Instead, stop the default site (or delete it), 
-and create a new site for TicketDesk instead.
+- TicketDesk 2.5 was **not** designed for IIS web farms; however, Azure deployments do support scaling to multiple instances.
+- For best results, do not install to the default IIS website's root. Instead, stop the default site (or delete it) and create a new site for TicketDesk instead.
 - You will not find information here about setting up SSL (Google it), but it is **strongly** recommended that you do install certificates and 
 enable only SSL bindings.      
 
@@ -40,9 +36,17 @@ enable only SSL bindings.
   - Review the settings shown; make sure everything listed is accurate before continuing
   - Click the Create database button
   
-  ## Quick Setup for Microsoft Azure
-  
-  There is no 'quick' setup for azure yet. 
-  
-  Before TicketDesk 2.5 reaches final release, we plan to include pre-built Azure Resource Manager templates for rapid and 
-  repeatable deployment, as well as a 'Deploy to Azure' on GitHub.
+## Quick Setup for Microsoft Azure
+
+There is no 'quick' setup for azure yet. 
+
+Before TicketDesk 2.5 reaches final release, we plan to include pre-built Azure Resource Manager templates for rapid and 
+repeatable deployment, as well as a 'Deploy to Azure' on GitHub.
+
+If you are an experienced Azure admin, here are the resources you will need to provision to host TicketDesk.
+
+- Azure WebApp
+- Azure SQL Database
+- Azure Search (the free tier should be sufficient for most installatios)
+- Azure Storage
+- (optional) Application Insights
