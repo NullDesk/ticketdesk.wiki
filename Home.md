@@ -13,7 +13,7 @@
       - [[Configuring for IIS and SQL server (coming soon)|Configuring-for-IIS-and-SQL-server]]
   - Microsoft Azure
     - [[Quick Azure Deployment (coming soon)|Quick-Azure-Deployment]]
-    - [[Provisioning Azure Resources (coming soon)|Provisioning-Azure-Resources]
+    - [[Provisioning Azure Resources (coming soon)|Provisioning-Azure-Resources]]
         - [[WebApp (coming soon)|WebApp]]
         - [[WebJob (coming soon)|WebJob]]
         - [[Azure SQL (coming soon)|Azure-SQL]]
