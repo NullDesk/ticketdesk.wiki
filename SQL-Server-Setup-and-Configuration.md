@@ -14,11 +14,11 @@ modify the Entity Model classes in some cases, and generate new Entity Framework
 ## Connection Strings
 
 Connection strings for SQL Server are a very common source of trouble for many admins, 
-and problems related to connection strings are by far the most commonly discussed topic 
+and problems related to connection strings are the most commonly discussed topic 
 in the online discussions.
  
-The connection string is also the only setting that requires manual editing to the site's 
-configuration file, and if not set correctly, nothing else in TicketDesk will work.
+The connection string is also the only setting that requires manual editing in the site's 
+configuration files. If not set correctly, nothing else in TicketDesk will work.
 
 While this isn't a comprehensive guide to connection strings, we will cover the most 
 common scenarios for TicketDesk here.
@@ -60,15 +60,16 @@ In web applications, the file is physically stored within the application's file
 (in the /app_data folder).
 
 User instance databases are great during development. You start your site, the database is 
-automatically attached, and when you shut down it goes away --No mucking about with SQL 
-management tools or anything. But these databases will run in a user-mode process instead of 
-running as a windows service. Since Windows server is heavily optimized to favor services, 
-these databases don't perform as well on production servers. There are also limits on how much 
-data they can hold, and some SQL features aren't supported for user instance DBs. 
+automatically attached, and when you shut down it goes away; no mucking about with SQL 
+management tools or configurating windows services. But user instance databases run in an 
+applcation process instead of as a windows service. Since Windows server is optimized to favor 
+services, you will notice a performance decrease on production servers that isn't apparent when 
+using this kind of databae on a developer's workstation. There are also limits on how much 
+data they can hold, and not all of SQL Servers features are supported with user instance DBs. 
 
-Fortunately, you can copy the database files and attach them to any other edition of SQL 
-server if you find that the performance isn't acceptable or need additional features only 
-available to the more capable SQL editions.   
+Fortunately, you can copy a user instace database file to regular SQL server instances, and attach 
+them to any edition of SQL server. Physically, the database file is 100% compatible with regular 
+SQL servers, making upgrades to more powerful SQL editions simple and easy.
 
 User Instance databases are supported only by a few very specific SQL Server editions.
 - SQL Server 2008 Express
@@ -81,11 +82,11 @@ SQL Server 2012 Express and SQL Server 2014 Express **DO NOT** support user inst
 This is a common point of confusion. SQL Express 2005 and 2008 supported both server managed 
 databases, as well as user instance databases. 
 
-Because Microsoft hates you, they decided in 2012 to split regular server managed databases from user instance databases into two different 
-products. 
+Because Microsoft hates you, they decided in 2012 to split regular server managed databases from 
+user instance databases into two different products. 
 
 Starting with SQL 2012, user instances databases were moved to a new SQL edition called 'LocalDB', 
-while SQL Express would support only server managed databases. To further confuse people, 
+while regular SQL Express would support only server managed databases. To further confuse people, 
 they decided at the last minute to tack on the word "express" to the product name for both 
 editions.  
 
@@ -94,8 +95,107 @@ identifies where to find the file to attach. The |DataDirectory| portion of the 
 to the /app_data folder within the web application. You can also specify UNC or full local 
 file paths.
 
-### SQL Server Network Configuration
-(coming soon)
+User instance databases only work when an appropriate instance of SQL is installed on the web server. 
+Your application cannot connect to user instance databases that are located on a different physical 
+server.  
 
-### SQL Server Security Configuration
+### SQL Server Instance Configuration
+
+#### Networking
+
+Another common issue poeple encounter is that SQL Server does not enable TCP/IP by default. You will 
+need to explicitly enable it using the SQL Configuration Manager tool.
+
+To enable TCP/IP follow these steps:
+
+- Open the SQL Server Configuration Manager (see image below)
+- Expad SQL Server Network Configuration, then click 'Protocols for [instance name]'
+- In the details pane, click TCP/IP and then change Enabled to 'Yes'
+
+
+> *if you have 32 bit versions of SQL server installed, repeat these steps uner the 'SQL Server Network 
+Configruation (32bit) node*
+
+> *If you have SQL Server 2014 installed along side any previous edition of SQL Server, then 
+there will be two SQL Configuration Manager tools; one specifically for 2014, and the other for all 
+earlier versions. If this is the case, you will need to enable TCP/IP in BOTH tools, though the steps 
+are nearly identical in both cases.*
+
+> *You may need to enable TCP/IP even if you are running the Database and IIS servers on the same machine.*
+
+> *You should not need to change any other settings or specify IP addresses or specific ports in most cases*
+
+![SQL Network Configuration](./images/sqlnetworkconfig.png)
+
+#### Browser Service
+
+If you have multiple instances of SQL Server on the same machine, you should also enable the SQL browser 
+service. This service is installed along with SQL Server, but is not enabled by default. The SQL browser 
+brokers connections between multiple SQL instances. If you don't enable it, you will need to specify 
+different IP addresses and/or ports for each SQL instance.
+
+To enable the service:
+- Open the SQL Server configruation manager (see image below)
+- Choose the 'SQL Server Services' node
+- In the details pane, right-click SQL Server Browser and choose properties
+- Change to the Service tab in the pop-up dialog
+- Set the 'Start Mode' to automatic.
+
+> If you have SQL Server 2014 and earlier editions installed on the same machine, you do **not** need to 
+repeat these steps in both versions of SQL Server Configuration Manager. There should only be one Browser 
+service running on the machine. 
+
+> The SQl Browser listens on port 1434, so make sure your firewall permits traffic on that port.
+
+![Sql Browser Service Configruation](./images/sqlbrowserconfig.png) 
+
+#### Firewalls
+
+If your database server is not on the same machine as IIS, you will likely need to open some ports in your
+firewall on the SQL Server system. If you only have one instance of SQL server, just open TCP/IP Port 1433.
+If you have multiple instnces, you should enable the SQL Browser service (see above) and also open TCP/IP 
+Port 1434.
+
+
+### SQL User Accounts
+TicketDesk uses Entity Framework Migrations to manage, and potentially even create, its own database 
+automaticaly. 
+
+For best results, the user account that TicketDesk uses to connect to the SQL server should be the db_owner 
+for the TicketDesk database. 
+
+To create databases, this account must also have create database permissions 
+at the server level; however, if that makes you (or your DBA) uncomfortable then you can manually create 
+an empty database for TicketDesk to use.
+
+#### SQL Logins
+
+The simplest way to manage security is to create a SQL Login for use with TicketDesk, and grant that user 
+db_owner permissions to the database (and optionally give it create database permissions to the server). 
+Then you specify the user name and password for this account as part of the connection string in the 
+TicketDesk web.config file.
+
+> SQL Server must have been installed with the mixed mode security option in order to use SQL Logins.
+
+To create a SQL Login that has create database rights:
+
+- Open SQL Server Management Studio
+- Connect to the SQL Server with a server admin account
+- Right click the Security Node, choose New Login
+- Under the 'General' section:
+  - Change the type to SQL Login
+  - Enter the login name and password
+  - (recommended) Uncheck the password expiration option
+- Under the 'Server Roles' section
+  - Check the DBCREATOR option
+
+![SQL New Login](./images/sqllogingeneral.png)
+
+![SQL Roles](./images/sqlloginroles.png) 
+
+Again, you can skip adding the login to the dbcreator role, but you will need to manually
+create the TicketDesk database, and make your login the db_owner.
+
+#### Trusted Connections
+
 (coming soon)
