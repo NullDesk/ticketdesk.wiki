@@ -191,7 +191,7 @@ To create a SQL Login that has create database rights:
 
 ![SQL New Login](images/sqllogingeneral.png)
 
-[[/images/sqllogingroles.gif]] 
+[[/sqllogingroles.gif]] 
 
 Again, you can skip adding the login to the dbcreator role, but you will need to manually
 create the TicketDesk database, and make your login the db_owner.
