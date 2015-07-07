@@ -125,7 +125,7 @@ are nearly identical in both cases.*
 
 > *You should not need to change any other settings or specify IP addresses or specific ports in most cases*
 
-[[/images/sqlnetworkconfig.png]]
+![SQL Network Config](images/sqlnetworkconfig.png)
 
 #### Browser Service
 
@@ -191,7 +191,7 @@ To create a SQL Login that has create database rights:
 
 ![SQL New Login](images/sqllogingeneral.png)
 
-[[/images/sqlloginroles.png]]
+![SQL Login Roles](images/sqlloginroles.png]]
 
 Again, you can skip adding the login to the dbcreator role, but you will need to manually
 create the TicketDesk database, and make your login the db_owner.
