@@ -103,18 +103,18 @@ server.
 
 #### Networking
 
-Another common issue poeple encounter is that SQL Server does not enable TCP/IP by default. You will 
+Another common issue people encounter is that SQL Server does not enable TCP/IP by default. You will 
 need to explicitly enable it using the SQL Configuration Manager tool.
 
 To enable TCP/IP follow these steps:
 
 - Open the SQL Server Configuration Manager (see image below)
-- Expad SQL Server Network Configuration, then click 'Protocols for [instance name]'
+- Expand SQL Server Network Configuration, then click 'Protocols for [instance name]'
 - In the details pane, click TCP/IP and then change Enabled to 'Yes'
 
 
 > *if you have 32 bit versions of SQL server installed, repeat these steps uner the 'SQL Server Network 
-Configruation (32bit) node*
+Configuration (32bit) node*
 
 > *If you have SQL Server 2014 installed along side any previous edition of SQL Server, then 
 there will be two SQL Configuration Manager tools; one specifically for 2014, and the other for all 
@@ -125,7 +125,7 @@ are nearly identical in both cases.*
 
 > *You should not need to change any other settings or specify IP addresses or specific ports in most cases*
 
-![SQL Network Configuration](./images/sqlnetworkconfig.png)
+![SQL Network Configuration](wiki/images/sqlnetworkconfig.png)
 
 #### Browser Service
 
@@ -135,7 +135,7 @@ brokers connections between multiple SQL instances. If you don't enable it, you 
 different IP addresses and/or ports for each SQL instance.
 
 To enable the service:
-- Open the SQL Server configruation manager (see image below)
+- Open the SQL Server configuration manager (see image below)
 - Choose the 'SQL Server Services' node
 - In the details pane, right-click SQL Server Browser and choose properties
 - Change to the Service tab in the pop-up dialog
@@ -147,19 +147,19 @@ service running on the machine.
 
 > The SQl Browser listens on port 1434, so make sure your firewall permits traffic on that port.
 
-![Sql Browser Service Configruation](./images/sqlbrowserconfig.png) 
+![Sql Browser Service Configuration](wiki/images/sqlbrowserconfig.png) 
 
 #### Firewalls
 
 If your database server is not on the same machine as IIS, you will likely need to open some ports in your
 firewall on the SQL Server system. If you only have one instance of SQL server, just open TCP/IP Port 1433.
-If you have multiple instnces, you should enable the SQL Browser service (see above) and also open TCP/IP 
+If you have multiple instances, you should enable the SQL Browser service (see above) and also open TCP/IP 
 Port 1434.
 
 
 ### SQL User Accounts
 TicketDesk uses Entity Framework Migrations to manage, and potentially even create, its own database 
-automaticaly. 
+automatically. 
 
 For best results, the user account that TicketDesk uses to connect to the SQL server should be the db_owner 
 for the TicketDesk database. 
@@ -187,11 +187,11 @@ To create a SQL Login that has create database rights:
   - Enter the login name and password
   - (recommended) Uncheck the password expiration option
 - Under the 'Server Roles' section
-  - Check the DBCREATOR option
+  - Check the 'dbcreator' option
 
-![SQL New Login](./images/sqllogingeneral.png)
+![SQL New Login](wiki/images/sqllogingeneral.png)
 
-![SQL Roles](./images/sqlloginroles.png) 
+![SQL Roles](wiki/images/sqlloginroles.png) 
 
 Again, you can skip adding the login to the dbcreator role, but you will need to manually
 create the TicketDesk database, and make your login the db_owner.
