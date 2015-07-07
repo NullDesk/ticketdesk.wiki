@@ -125,7 +125,7 @@ are nearly identical in both cases.*
 
 > *You should not need to change any other settings or specify IP addresses or specific ports in most cases*
 
-![SQL Network Configuration](wiki/images/sqlnetworkconfig.png)
+![SQL Network Configuration](images/sqlnetworkconfig.png)
 
 #### Browser Service
 
@@ -147,7 +147,7 @@ service running on the machine.
 
 > The SQl Browser listens on port 1434, so make sure your firewall permits traffic on that port.
 
-![Sql Browser Service Configuration](wiki/images/sqlbrowserconfig.png) 
+![Sql Browser Service Configuration](images/sqlbrowserconfig.png) 
 
 #### Firewalls
 
@@ -189,9 +189,9 @@ To create a SQL Login that has create database rights:
 - Under the 'Server Roles' section
   - Check the 'dbcreator' option
 
-![SQL New Login](wiki/images/sqllogingeneral.png)
+![SQL New Login](images/sqllogingeneral.png)
 
-![SQL Roles](wiki/images/sqlloginroles.png) 
+![SQL Roles](images/sqlloginroles.png) 
 
 Again, you can skip adding the login to the dbcreator role, but you will need to manually
 create the TicketDesk database, and make your login the db_owner.
