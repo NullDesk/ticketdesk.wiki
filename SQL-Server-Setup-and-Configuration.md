@@ -125,7 +125,7 @@ are nearly identical in both cases.*
 
 > *You should not need to change any other settings or specify IP addresses or specific ports in most cases*
 
-[[images/sqlnetworkconfig.png]]
+[[/images/sqlnetworkconfig.png]]
 
 #### Browser Service
 
