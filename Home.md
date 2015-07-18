@@ -8,7 +8,7 @@
   - [[Quick Setup Instructions|Quick-Setup-Instructions]]
   - [[Upgrading from TicketDesk 2.1.4 (coming soon)|Upgrading-from-TicketDesk-2.1.4]]
   - Windows Server & IIS
-    - [[IIS Configuration (coming soon)|IIS-Configuration]]
+    - [[Windows Server and IIS Configuration|Windows-Server-and-IIS-Configuration]]
     - [[Connection Strings, SQL Setup and Configuration|SQL-Server-Setup-and-Configuration]]
     - [[Configuring TicketDesk for IIS (coming soon)|Configuring-for-IIS-and-SQL-server]]
   - Microsoft Azure
