@@ -80,7 +80,7 @@ account for the web server. This account takes the form of '<domainname>\<machin
 
 #### Named user application pool identity
 
-If you change the application pool identity to run under a differnt user account, please
+If you change the application pool identity to run under a different user account, please
 make sure the user is a member of the IIS_WPG group on the web server. You will also need 
 to grant the user the 'logon as a service' right in local security policy.
 
