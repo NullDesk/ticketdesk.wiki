@@ -28,7 +28,7 @@ An excellent resource for information about connection strings and the various p
 
 ### Example Connection Strings
 
-User-Instance Database with SQL Express 2014 **LocalDB**  
+User-Instance Database with SQL Express 2014 and newer **LocalDB**  
 
     connectionString="data source=(LocalDb)\MSSQLLocalDB;Integrated Security=SSPI;AttachDBFilename=|DataDirectory|TicketDesk.mdf"
    
@@ -40,11 +40,11 @@ User-Instance Database with SQL 2008 Express & SQL 2008 R2 Express
 
     connectionString="data source=.\SQLExpress;Integrated Security=SSPI;AttachDBFilename=|DataDirectory|TicketDesk.mdf"
    
-SQL Logins with SQL 2014, 2012, 2008 R2 or 2008  - Express, Standard, Enterprise, etc.  
+SQL Logins with SQL 2008 or newer  - Express, Standard, Enterprise, etc.  
 
     connectionString="data source=server/instance;database=TicketDesk;user id=TicketDeskUser;password=TicketDeskUserPwd;
 
-Trusted Connections with SQL 2014, 2012, 2008 R2 or 2008  - Express, Standard, Enterprise, etc.  
+Trusted Connections with SQL 2008 or newer  - Express, Standard, Enterprise, etc.  
 
     connectionString=data source=server/instance;database=TicketDesk;trusted_connection=True"
 
@@ -55,19 +55,19 @@ LocalDB, SQL Express 2008, and SQL Express 2008 R2 support user instance databas
 sometimes called a 'File based Database'.
 
 What this means is that when the web application starts up, it will attach a database file to 
-SQL Server. When the web application shuts down, it will detach that database file automatically. 
-In web applications, the file is physically stored within the application's file system 
+SQL Server. When the web application shuts down, it will detach the database files automatically. 
+In web applications, the file is normally stored within the application's file system 
 (in the /app_data folder).
 
 User instance databases are great during development. You start your site, the database is 
 automatically attached, and when you shut down it goes away; no mucking about with SQL 
 management tools or configurating windows services. But user instance databases run in an 
-applcation process instead of as a windows service. Since Windows server is optimized to favor 
+application process instead of as a windows service. Since Windows server is optimized to favor 
 services, you will notice a performance decrease on production servers that isn't apparent when 
-using this kind of databae on a developer's workstation. There are also limits on how much 
+using this kind of database on a developer workstation. There are also limits on how much 
 data they can hold, and not all of SQL Servers features are supported with user instance DBs. 
 
-Fortunately, you can copy a user instace database file to regular SQL server instances, and attach 
+Fortunately, you can copy a user instance database file to regular SQL server instances, and attach 
 them to any edition of SQL server. Physically, the database file is 100% compatible with regular 
 SQL servers, making upgrades to more powerful SQL editions simple and easy.
 
@@ -76,18 +76,19 @@ User Instance databases are supported only by a few very specific SQL Server edi
 - SQL Server 2008 Express R2
 - SQL Server 2012 Express LocalDB
 - SQL Server 2014 Express LocalDB
+- SQL Server 2016 Express LocalDB
 
-SQL Server 2012 Express and SQL Server 2014 Express **DO NOT** support user instance databases. 
+SQL Server 2012 Express and SQL Server 2014 Express **DO NOT** support user instance databases; only their LocalDB edition counterparts do. This is a common point of confusion. 
 
-This is a common point of confusion. SQL Express 2005 and 2008 supported both server managed 
+SQL Express 2005 and 2008 did support both server managed 
 databases, as well as user instance databases. 
 
-Because Microsoft hates you, they decided in 2012 to split regular server managed databases from 
-user instance databases into two different products. 
+Because Microsoft hates you, in 2012 they split regular server managed databases from 
+user instance databases into two different SQL server products. 
 
-Starting with SQL 2012, user instances databases were moved to a new SQL edition called 'LocalDB', 
-while regular SQL Express would support only server managed databases. To further confuse people, 
-they decided at the last minute to tack on the word "express" to the product name for both 
+Starting with SQL 2012, user instances databases were moved to 'LocalDB', 
+while SQL Express would only support server managed databases. To further confuse people, 
+they decided at the last minute to tack on the word "express" to the product names for both 
 editions.  
 
 Connection strings for user instance databases will include the AttachDBFilename parameter, which 
@@ -103,8 +104,7 @@ server.
 
 #### Networking
 
-Another common issue people encounter is that SQL Server does not enable TCP/IP by default. You will 
-need to explicitly enable it using the SQL Configuration Manager tool.
+Another common issue people encounter is that developer and other full editions SQL Server does not enable TCP/IP by default. You will need to explicitly enable it using the SQL Configuration Manager tool.
 
 To enable TCP/IP follow these steps:
 
@@ -112,12 +112,11 @@ To enable TCP/IP follow these steps:
 - Expand SQL Server Network Configuration, then click 'Protocols for [instance name]'
 - In the details pane, click TCP/IP and then change Enabled to 'Yes'
 
-
-> *if you have 32 bit versions of SQL server installed, repeat these steps uner the 'SQL Server Network 
+> *if you have 32 bit versions of SQL server installed, repeat these steps under the 'SQL Server Network 
 Configuration (32bit) node*
 
-> *If you have SQL Server 2014 installed along side any previous edition of SQL Server, then 
-there will be two SQL Configuration Manager tools; one specifically for 2014, and the other for all 
+> *If you have SQL Server 2014 or 2016 installed along side any previous edition of SQL Server, then 
+there will be two SQL Configuration Manager tools; one specifically for 2014 or newer, and the other for all 
 earlier versions. If this is the case, you will need to enable TCP/IP in BOTH tools, though the steps 
 are nearly identical in both cases.*
 
@@ -141,7 +140,7 @@ To enable the service:
 - Change to the Service tab in the pop-up dialog
 - Set the 'Start Mode' to automatic.
 
-> If you have SQL Server 2014 and earlier editions installed on the same machine, you do **not** need to 
+> If you have SQL Server 2014/2016 and earlier editions installed on the same machine, you do **not** need to 
 repeat these steps in both versions of SQL Server Configuration Manager. There should only be one Browser 
 service running on the machine. 
 
@@ -198,4 +197,4 @@ create the TicketDesk database, and make your login the db_owner.
 
 #### Trusted Connections
 
-(coming soon)
+Make sure whatever account your IIS application pool uses has access to the SQL server, and is db_owner in the TicketDesk database. How this is done varies a bit between IIS versions, and what kind of account you are using. Remember, if you are using the standard application pool identity. See [this post](https://blogs.msdn.microsoft.com/ericparvin/2015/04/14/how-to-add-the-applicationpoolidentity-to-a-sql-server-login/) for more info.
