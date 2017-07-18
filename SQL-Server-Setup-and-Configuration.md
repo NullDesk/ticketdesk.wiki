@@ -197,4 +197,6 @@ create the TicketDesk database, and make your login the db_owner.
 
 #### Trusted Connections
 
-Make sure whatever account your IIS application pool uses has access to the SQL server, and is db_owner in the TicketDesk database. How this is done varies a bit between IIS versions, and what kind of account you are using. Remember, if you are using the standard application pool identity. See [this post](https://blogs.msdn.microsoft.com/ericparvin/2015/04/14/how-to-add-the-applicationpoolidentity-to-a-sql-server-login/) for more info.
+Make sure whatever account your IIS application pool uses has access to the SQL server, and is db_owner in the TicketDesk database. How this is done varies a bit between IIS versions, and what kind of account you are using. Remember, if you are using the standard application pool identity in IIS, and your DB is on another machine, then in SQL the user is "Domain\ServerName$". 
+
+See [this post](https://blogs.msdn.microsoft.com/ericparvin/2015/04/14/how-to-add-the-applicationpoolidentity-to-a-sql-server-login/) for more info.
